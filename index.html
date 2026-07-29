@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A dark XAUUSD trading journal with automatic statistics, local saving, search, CSV export, and trade management."
+    />
+    <title>XAUUSD Trading Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <section class="brand" aria-label="Trading journal title">
+          <div class="mark">XAU</div>
+          <div>
+            <p class="eyebrow">Gold trading desk</p>
+            <h1>XAUUSD Trading Journal</h1>
+          </div>
+        </section>
+        <section class="top-actions" aria-label="Journal actions">
+          <label class="search">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Setup, direction, note..." />
+          </label>
+          <button id="exportBtn" class="button primary" type="button">Export CSV</button>
+        </section>
+      </header>
+
+      <section class="hero-grid" aria-label="Dashboard">
+        <article class="stat-card accent">
+          <span class="stat-label">Net P/L</span>
+          <strong id="netProfit">$0.00</strong>
+          <small id="tradeCount">0 trades</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Win Rate</span>
+          <strong id="winRate">0%</strong>
+          <small id="winLoss">0W / 0L</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Profit Factor</span>
+          <strong id="profitFactor">0.00</strong>
+          <small>Gross profit / gross loss</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Expectancy</span>
+          <strong id="expectancy">$0.00</strong>
+          <small>Average result per trade</small>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <form id="tradeForm" class="panel trade-form" autocomplete="off">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Trade ticket</p>
+              <h2 id="formTitle">Add Trade</h2>
+            </div>
+            <button id="resetBtn" class="button ghost" type="button">Clear</button>
+          </div>
+
+          <input id="tradeId" type="hidden" />
+
+          <div class="field-pair">
+            <label>
+              Date
+              <input id="date" type="date" required />
+            </label>
+            <label>
+              Session
+              <select id="session">
+                <option>Asia</option>
+                <option>London</option>
+                <option>New York</option>
+                <option>Overlap</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="segmented" aria-label="Trade direction">
+            <input id="long" type="radio" name="direction" value="Long" checked />
+            <label for="long">Long</label>
+            <input id="short" type="radio" name="direction" value="Short" />
+            <label for="short">Short</label>
+          </div>
+
+          <div class="field-pair">
+            <label>
+              Entry
+              <input id="entry" type="number" step="0.01" min="0" placeholder="2368.50" required />
+            </label>
+            <label>
+              Exit
+              <input id="exit" type="number" step="0.01" min="0" placeholder="2374.20" required />
+            </label>
+          </div>
+
+          <div class="field-pair">
+            <label>
+              Lot Size
+              <input id="lots" type="number" step="0.01" min="0" placeholder="0.10" required />
+            </label>
+            <label>
+              P/L ($)
+              <input id="pnl" type="number" step="0.01" placeholder="125.00" required />
+            </label>
+          </div>
+
+          <label>
+            Setup
+            <input id="setup" type="text" placeholder="Liquidity sweep, FVG, NY continuation..." />
+          </label>
+
+          <label>
+            Notes
+            <textarea id="notes" rows="4" placeholder="What did price do? What did you execute well?"></textarea>
+          </label>
+
+          <button class="button submit" type="submit">Save Trade</button>
+        </form>
+
+        <section class="panel journal">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Execution log</p>
+              <h2>Trades</h2>
+            </div>
+            <div class="summary-chip" id="filteredCount">0 shown</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Direction</th>
+                  <th>Entry</th>
+                  <th>Exit</th>
+                  <th>Lots</th>
+                  <th>P/L</th>
+                  <th>Setup</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tradeRows"></tbody>
+            </table>
+          </div>
+          <p id="emptyState" class="empty-state">No trades yet. Add your first XAUUSD trade to start tracking performance.</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
